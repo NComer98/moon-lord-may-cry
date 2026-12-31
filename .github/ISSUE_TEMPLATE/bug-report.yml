@@ -1,0 +1,46 @@
+name: Bug Report
+description: Something behaves differently than its spec or than expected.
+title: "[Bug] "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Reference the spec issue/AC if one exists (e.g. "#42 AC3").
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Prefer a failing test or Sim scenario. Otherwise exact in-game steps (weapon, enemy, inputs, world setup).
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Where was it observed?
+      options:
+        - L0/L1 test (Sim)
+        - L2 golden-trace mismatch
+        - L3 TraceHarness run
+        - L4 in-game playtest
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: tModLoader version, single-player or multiplayer, other mods enabled. No personal paths.
+  - type: textarea
+    id: traces
+    attributes:
+      label: Traces / logs
+      description: Paste relevant trace rows or log excerpts (trim to the diverging ticks).

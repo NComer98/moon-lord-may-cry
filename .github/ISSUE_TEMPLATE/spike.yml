@@ -1,0 +1,37 @@
+name: Research Spike
+description: Time-boxed investigation to answer a specific technical question before committing to a design.
+title: "[Spike] "
+labels: ["type:spike"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question(s) to answer
+      description: Precise, answerable questions. Each should end in a yes/no or a concrete recommendation.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Which design decision or [VERIFY] item this unblocks (link docs/ADR).
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: Time box
+      placeholder: e.g. 1 agent session
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: What artifact proves the answer (prototype branch, notes, failing/passing test, ADR update)?
+      value: |
+        - [ ] Findings written up with citations (URLs, tModLoader.xml entries, file paths); unconfirmed items marked UNVERIFIED
+        - [ ] Relevant [VERIFY] markers in docs resolved or updated
+        - [ ] ADR added/updated in docs/DECISIONS.md if a decision was made
+    validations:
+      required: true

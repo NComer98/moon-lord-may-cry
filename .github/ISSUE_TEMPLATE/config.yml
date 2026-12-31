@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributor & agent workflow
+    url: https://github.com/NComer98/moon-lord-may-cry/blob/main/docs/AGENT_WORKFLOW.md
+    about: Read this before opening specs or PRs.

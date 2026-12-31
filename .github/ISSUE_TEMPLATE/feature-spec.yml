@@ -1,0 +1,103 @@
+name: Feature Spec
+description: Specify a feature precisely enough that an agent can implement and QA can verify it.
+title: "[Spec] "
+labels: ["type:feature", "spec:draft"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read docs/AGENT_WORKFLOW.md §1 before filling this out. Units: px, px/tick, ticks (60/s), 16 px = 1 tile, +Y is down.
+        A spec is only **Ready** when every required field is filled and every acceptance criterion is objectively testable.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Player-facing behavior
+      description: 1–3 sentences. What does the player see and do?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Explicit in-scope and out-of-scope lists.
+      value: |
+        **In scope**
+        -
+        **Out of scope**
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: tuning
+    attributes:
+      label: Tuning parameters
+      description: Every number, with a name, value, and unit. These become a tuning record in Core.
+      value: |
+        | Name | Value | Unit | Notes |
+        | :--- | :--- | :--- | :--- |
+        | ExampleLaunchVelocityPxPerTick | -11.0 | px/tick | negative = up |
+    validations:
+      required: true
+  - type: textarea
+    id: moves
+    attributes:
+      label: Move table (combat features)
+      description: One row per move. Write N/A if this feature has no moves.
+      value: |
+        | Move | Input (ground/air, lock-on, direction) | Duration (ticks) | Active ticks | Cancel windows (ticks → into) | On-hit effects |
+        | :--- | :--- | :--- | :--- | :--- | :--- |
+        | | | | | | |
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Numbered AC1..ACn, Given/When/Then, each tagged with a test layer (L0 unit, L1 scenario, L2 golden trace, L3 in-game harness, L4 human).
+      value: |
+        - **AC1 (L1):** Given …, when …, then …
+        - **AC2 (L0):** Given …, when …, then …
+    validations:
+      required: true
+  - type: textarea
+    id: testplan
+    attributes:
+      label: Test plan
+      description: Planned test names (Subject_Condition_Expected) mapped to ACs, plus any new golden traces/scenarios needed.
+      value: |
+        | AC | Test | Project |
+        | :--- | :--- | :--- |
+        | AC1 | | Scenario.Tests |
+    validations:
+      required: true
+  - type: textarea
+    id: adapter
+    attributes:
+      label: Adapter touchpoints
+      description: Which tModLoader hooks/classes change (GlobalItem, ModPlayer, GlobalNPC.PreAI, …). Note any IL/detour need (requires an ADR).
+    validations:
+      required: true
+  - type: textarea
+    id: multiplayer
+    attributes:
+      label: Multiplayer considerations
+      description: What state must sync, who is authoritative, packets needed. "N/A (single-player only for now)" is acceptable with a reason.
+    validations:
+      required: true
+  - type: textarea
+    id: assets
+    attributes:
+      label: Assets needed
+      description: Sprites, sounds, effects. Original assets only (docs/GUARDRAILS.md §2). Placeholder acceptable?
+  - type: textarea
+    id: deps
+    attributes:
+      label: Dependencies & open questions
+      description: Blocking issues, unresolved [VERIFY] items, questions for the human.
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Ready checklist (spec writer)
+      options:
+        - label: Every number in the tuning/move tables has a unit.
+        - label: Every AC is objectively testable and tagged with a layer.
+        - label: Out-of-scope is explicit.
+        - label: No [VERIFY] dependency is unresolved, or it is listed above as a blocker.
