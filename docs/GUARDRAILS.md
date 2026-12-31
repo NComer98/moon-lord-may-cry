@@ -5,15 +5,15 @@ If a task seems to require breaking one of these, **stop and ask a human**. Do n
 ## Legal / IP
 1. **Never copy decompiled Terraria/vanilla source code** into this repo: not into code, tests, comments, docs, or issues. You may *describe* vanilla behavior and cite type/method names (e.g. "`Collision.TileCollision` clamps velocity against solid tiles"). Recreate behavior, not code.
 2. **Original assets only.** No ripped or traced sprites, sounds, music, voice lines, or fonts from Devil May Cry or any other game. No Capcom names on items ("Rebellion", "Dante", etc.). DMC-*inspired* mechanics are fine.
-3. Code from other mods may be **adapted only if its license allows it** (MIT/Apache/etc.), with attribution in a comment and in `THIRD_PARTY_NOTICES.md`. Source-available/All-Rights-Reserved mods: learn from them, don't copy.
+3. Code from other mods may be **adapted only if its license is permissive** (MIT/BSD/Apache, e.g. `ParryMechanicMod`, `DirectionalMelee`), with attribution in a comment and in `THIRD_PARTY_NOTICES.md`. Copyleft (GPLv3: `TerrariaOverhaul`, `StarlightRiver`, `SpiritReforged`) and proprietary/unlicensed (`CalamityModPublic`, `RedemptionAlpha`, `C.I.V.E.`, `Terrakill`) mods are **patterns-only — never copy code from them**.
 4. The repo is **public**. Never commit local absolute paths, usernames, machine details, secrets, or personal notes. Machine-specific settings go in `*.local.*` files (gitignored).
 
 ## Architecture
-5. **Core purity:** `src/MoonLordMayCry/Core/**` must not reference `Terraria`, `Terraria.ModLoader`, `Microsoft.Xna`, `ReLogic`, `Main.*`, wall-clock time, or unseeded randomness. See [ARCHITECTURE.md §2](ARCHITECTURE.md#2-the-core-pattern-functional-core-imperative-shell).
+5. **Core purity & dual-compiler hygiene:** `src/MoonLordMayCry/Core/**` must not reference `Terraria`, `Terraria.ModLoader`, `Microsoft.Xna`, `ReLogic`, `Main.*`, wall-clock time, static mutable state, or unseeded randomness. Because tModLoader's in-game `RoslynCompile` ignores `.csproj` and `Directory.Build.props`, **every `.cs` file in `src/MoonLordMayCry/**` must start with `#nullable enable` and use explicit `using` directives** (no `ImplicitUsings`, and exclude files via `build.txt` `buildIgnore`, never `.csproj` `<Compile Remove>`). See [ARCHITECTURE.md §2](ARCHITECTURE.md#2-the-core-pattern-functional-core-imperative-shell).
 6. **Gameplay rules live in Core.** If adapter code contains a gameplay decision, move it to Core and test it there.
-7. **Official hooks first.** IL edits, `On_*` detours, or reflection into private vanilla members require an approved ADR in [DECISIONS.md](DECISIONS.md) explaining why no official hook works.
-8. **Units are Terraria units** (px, px/tick, ticks; 16 px/tile). Put the unit in tuning-constant names. No magic numbers in gameplay code: use named tuning records.
-9. **Don't change the Sim step order or a vanilla model's constants** without updating [ARCHITECTURE.md §6](ARCHITECTURE.md#6-hook-order-contract-the-sim-must-mirror-this) or citing a golden trace.
+7. **Official hooks first.** In `src/MoonLordMayCry/**`, IL edits, `On_*` detours, or reflection into private/protected vanilla members require an approved ADR in [DECISIONS.md](DECISIONS.md) explaining why no official hook works. (Never use `Thread.Sleep` for hitstop; never launch multi-segment/worm or `ShouldBeCountedAsBoss` NPCs.)
+8. **Units are Terraria units** (px, px/tick, ticks; 16 px/tile; `+Y` down). Put the unit in tuning-constant names. No magic numbers in gameplay code: use named tuning records.
+9. **Don't change the Sim step order or a vanilla model's constants** without updating [ARCHITECTURE.md §6](ARCHITECTURE.md#6-hook-order-contract-the-sim-mirrors-this) or citing a golden trace.
 10. **Multiplayer awareness:** any new persistent/combat state struct needs a serialize/deserialize round-trip test.
 
 ## Process
