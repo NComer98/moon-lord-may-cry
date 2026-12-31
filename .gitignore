@@ -1,0 +1,34 @@
+# Local agent instructions & private working notes (never commit to public repo)
+AGENTS.md
+CLAUDE.md
+HANDOFF.md
+notes/
+.agent/
+.gemini/
+*.local.*
+
+# tModLoader / .NET / C# build outputs
+bin/
+obj/
+*.tmod
+TestResults/
+*.trx
+*.coverage
+
+# Visual Studio / VS Code / JetBrains Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+*.csproj.user
+*.swp
+*.swo
+
+# Logs, temp files, and OS clutter
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store
