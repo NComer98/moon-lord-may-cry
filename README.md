@@ -1,6 +1,6 @@
 # Moon Lord May Cry
 
-A work-in-progress **Terraria (tModLoader)** melee combat overhaul inspired by *Devil May Cry* and classic character action games.
+A work-in-progress **Terraria (tModLoader)** melee combat overhaul inspired primarily by *Devil May Cry*, alongside *Ninja Gaiden* and other character action games.
 
 ## Vision
 - **Style Rating System (D–SSS):** Rewards move variety, aggression, aerial combos, and avoiding damage.
@@ -13,4 +13,4 @@ A work-in-progress **Terraria (tModLoader)** melee combat overhaul inspired by *
 ## License
 Source-available, **All Rights Reserved** — see [LICENSE](LICENSE). You're welcome to read the code and open issues/PRs, but redistribution or re-uploading is not permitted.
 
-*Unofficial fan project. Terraria is a trademark of Re-Logic; Devil May Cry is a trademark of Capcom. Not affiliated with or endorsed by either.*
+*Unofficial fan project. Terraria is a trademark of Re-Logic; Devil May Cry is a trademark of Capcom; Ninja Gaiden is a trademark of Koei Tecmo. Not affiliated with or endorsed by any of them.*
