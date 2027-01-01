@@ -8,7 +8,7 @@ A work-in-progress **Terraria (tModLoader)** melee combat overhaul inspired prim
 - **Character-Action Enemy Physics:** Launching, air-juggling, hitstun, and dedicated boss combat interactions (parries, aerial step-cancels, stagger/poise mechanics).
 
 ## Status
-**Phase 0 — Environment Setup & Research.** Currently preparing the development environment, researching tModLoader 1.4.4 combat/physics hooks, and defining the v0.1 vertical slice.
+**Phase 0 Complete — Foundation, Architecture & Simulation Harness.** Core/adapter mod skeleton (`tModLoader 1.4.4`), guardrails, spec-driven QA workflow, headless L3 `TraceHarness`, and deterministic 60 Hz simulation harness (`MoonLordMayCry.Sim`, calibrated against golden engine traces in CI) are in place. Next up: defining the **v0.1 Vertical Slice** feature specs ([#5](https://github.com/NComer98/moon-lord-may-cry/issues/5)). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/TESTING.md](docs/TESTING.md).
 
 ## License
 Source-available, **All Rights Reserved** — see [LICENSE](LICENSE). You're welcome to read the code and open issues/PRs, but redistribution or re-uploading is not permitted.
