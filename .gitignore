@@ -5,7 +5,9 @@ HANDOFF.md
 notes/
 .agent/
 .gemini/
+.local/
 *.local.*
+!*.local.*.example
 
 # tModLoader / .NET / C# build outputs
 bin/

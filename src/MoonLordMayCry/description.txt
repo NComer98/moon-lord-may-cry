@@ -1,0 +1,3 @@
+Moon Lord May Cry is a character-action melee combat overhaul for Terraria (tModLoader 1.4.4).
+
+Phase 0 skeleton build.

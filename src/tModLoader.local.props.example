@@ -1,0 +1,8 @@
+<Project>
+  <!-- Copy to tModLoader.local.props (gitignored) to override machine-specific paths. -->
+  <PropertyGroup>
+    <tMLSteamPath>C:\Program Files (x86)\Steam\steamapps\common\tModLoader\</tMLSteamPath>
+    <!-- Optional: override dotnet executable path if not on default PATH -->
+    <DotNetExecutable>dotnet</DotNetExecutable>
+  </PropertyGroup>
+</Project>

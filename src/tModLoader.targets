@@ -1,0 +1,18 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)tModLoader.local.props" Condition="Exists('$(MSBuildThisFileDirectory)tModLoader.local.props')" />
+
+  <PropertyGroup>
+    <tMLSteamPath Condition="'$(tMLSteamPath)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\tModLoader\tMLMod.targets')">C:\Program Files (x86)\Steam\steamapps\common\tModLoader\</tMLSteamPath>
+    <DotNetExecutable Condition="'$(DotNetExecutable)' == ''">dotnet</DotNetExecutable>
+  </PropertyGroup>
+
+  <Import Project="$(tMLSteamPath)tMLMod.targets" />
+
+  <!-- Override stock BuildMod target so repository paths containing spaces are safely quoted. -->
+  <Target Name="BuildMod" AfterTargets="Build" Condition="'$(BuildMod)' == 'true'">
+    <PropertyGroup>
+      <_MlmcProjectDir>$([System.String]::Copy('$(ProjectDir)').TrimEnd('\').TrimEnd('/'))</_MlmcProjectDir>
+    </PropertyGroup>
+    <Exec Command="&quot;$(DotNetExecutable)&quot; $(tMLServerPath) -build &quot;$(_MlmcProjectDir)&quot; -eac &quot;$(TargetPath)&quot; -define &quot;$(DefineConstants)&quot; -unsafe $(AllowUnsafeBlocks) $(ExtraBuildModFlags)" WorkingDirectory="$(tMLSteamPath)" />
+  </Target>
+</Project>

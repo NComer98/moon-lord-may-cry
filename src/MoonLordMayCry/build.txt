@@ -1,0 +1,8 @@
+displayName = Moon Lord May Cry
+author = NComer98
+version = 0.0.1
+homepage = https://github.com/NComer98/moon-lord-may-cry
+hideCode = false
+hideResources = false
+includeSource = false
+buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, *.md, .gitkeep

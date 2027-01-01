@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\MoonLordMayCry.Core.Build\MoonLordMayCry.Core.Build.csproj" />
+  </ItemGroup>
+</Project>

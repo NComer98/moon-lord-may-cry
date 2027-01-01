@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "MoonLordMayCry.sln",
+    "projects": [
+      "tests\\MoonLordMayCry.Core.Build\\MoonLordMayCry.Core.Build.csproj",
+      "tests\\MoonLordMayCry.Sim\\MoonLordMayCry.Sim.csproj",
+      "tests\\MoonLordMayCry.Core.Tests\\MoonLordMayCry.Core.Tests.csproj",
+      "tests\\MoonLordMayCry.Scenario.Tests\\MoonLordMayCry.Scenario.Tests.csproj"
+    ]
+  }
+}
