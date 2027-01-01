@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Never install this debug-only harness into the user's real tModLoader Mods directory on a plain build. -->
+    <!-- Build and package via tools/run-trace-harness.ps1, which passes -tmlsavedirectory <repo>/.local/trace-save. -->
+    <BuildMod>false</BuildMod>
+    <TargetFramework>net8.0</TargetFramework>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AssemblyName>MoonLordMayCryTraceHarness</AssemblyName>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);JETBRAINS_ANNOTATIONS</DefineConstants>
+  </PropertyGroup>
+  <Import Project="..\..\src\tModLoader.targets" />
+</Project>

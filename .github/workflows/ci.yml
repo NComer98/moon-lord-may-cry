@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Build & Test (Core + Sim)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore MoonLordMayCry.CI.slnf
+
+      - name: Build
+        run: dotnet build MoonLordMayCry.CI.slnf -c Release --no-restore
+
+      - name: Test (L0 + L1 + L2)
+        run: dotnet test MoonLordMayCry.CI.slnf -c Release --no-build --verbosity normal

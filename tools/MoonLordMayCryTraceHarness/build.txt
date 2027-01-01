@@ -1,0 +1,5 @@
+displayName = MLMC Trace Harness (Debug Only)
+author = NComer98
+version = 0.0.1
+side = Both
+buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*

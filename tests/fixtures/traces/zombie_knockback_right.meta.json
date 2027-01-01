@@ -1,0 +1,61 @@
+{
+  "tmlVersion": "2026.10.3.1",
+  "terrariaVersion": "v1.4.4.9",
+  "scenarioName": "zombie_knockback_right",
+  "scenarioFile": "tests/fixtures/scenarios/zombie_knockback_right.json",
+  "captureMode": "vanilla",
+  "loadedMods": [
+    "ModLoader@2026.10.3.1",
+    "MoonLordMayCryTraceHarness@0.0.1"
+  ],
+  "recordedAtUtc": "2027-01-01T00:10:03.3942551Z",
+  "seed": 12345,
+  "ticks": 120,
+  "worldTimeSetup": "dayTime=false, time=16200 (midnight), raining=false, wind=0",
+  "coordinateSpace": "arena-local (origin at top-left tile of arena; 16 px/tile; \u002BY down)",
+  "strikePhase": "PostUpdateProjectiles(tick t); first integrated \u0026 flagged HIT in PostUpdateNPCs(tick t\u002B1)",
+  "worldOriginTileX": 2065,
+  "worldOriginTileY": 181,
+  "arenaWidthTiles": 60,
+  "arenaHeightTiles": 30,
+  "floorTopLocalPx": 432,
+  "npcId": 3,
+  "entityLabel": "zombie",
+  "npcWidth": 18,
+  "npcHeight": 40,
+  "npcLifeMax": 45,
+  "knockBackResist": 0.5,
+  "spawnLocalX": 224,
+  "spawnLocalY": 392,
+  "suppressVanillaAi": false,
+  "zeroGravityMultiplier": false,
+  "preAiReturnedFalse": false,
+  "gravityMultiplierAppliedZero": false,
+  "strikes": [
+    {
+      "appliedAtTick": 10,
+      "visibleAtTick": 11,
+      "damage": 15,
+      "knockback": 6,
+      "hitDirection": 1,
+      "crit": false,
+      "lifeBefore": 45,
+      "lifeAfter": 33,
+      "posXBefore": 219.3789,
+      "posYBefore": 392,
+      "velXBefore": -0.77,
+      "velYBefore": 0,
+      "velXImmediatelyAfter": 3,
+      "velYImmediatelyAfter": -2.25,
+      "firstIntegratedTick": 11,
+      "firstIntegratedVelX": 3,
+      "firstIntegratedVelY": -1.95
+    }
+  ],
+  "tolerances": {
+    "positionPx": 0.5,
+    "velocityPxPerTick": 0.05,
+    "stateTick": 1
+  },
+  "simulationElapsedMs": 377
+}

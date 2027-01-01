@@ -1,6 +1,6 @@
 # Testing Strategy
 
-> Status: **Phase 0 Verified Design (v1.1)**. Static research resolved CLI launch, save isolation, zero-player server ticking, and trace comparison choices; runtime L3 timing and first golden trace capture are tracked in SPIKE-2 ([#2](https://github.com/NComer98/moon-lord-may-cry/issues/2)).
+> Status: **Phase 0 Verified Design (v1.2)**. Headless L3 `TraceHarness` and initial golden trace (`tests/fixtures/traces/zombie_knockback_right.csv`) are live and verified in SPIKE-2 ([#2](https://github.com/NComer98/moon-lord-may-cry/issues/2)).
 
 Agents need **objective, fast, readable pass/fail signals**. This project is built so that nearly every gameplay rule can be checked by `dotnet test` in seconds, with the real game used only to **calibrate** and **confirm** that simulation.
 
@@ -11,7 +11,7 @@ Agents need **objective, fast, readable pass/fail signals**. This project is bui
 | **L0 Unit** | Pure Core functions: combo FSM transitions, input buffer, cancel windows, style math, launch/juggle formulas, broadsword/NPC trait detection, packet round-trips | `MoonLordMayCry.Core.Tests` · CI | ms | Logic and math errors, edge cases | Anything about the game's own behavior |
 | **L1 Scenario** | Multi-tick scenarios in the deterministic **Sim**: "Stinger closes 10 tiles in ≤ 12 ticks", "High Time keeps a zombie airborne ≥ 40 ticks", "EoC is never launched" | `MoonLordMayCry.Scenario.Tests` · CI | ms–s | Timing, interactions between systems, hook-order bugs | Places where the Sim differs from the real game |
 | **L2 Golden-trace calibration** | Sim replays a scenario recorded from the real game and must match its trace within tolerance | `MoonLordMayCry.Scenario.Tests` · CI | ms–s | Sim drifting from real vanilla physics | Behaviors never recorded |
-| **L3 In-game automated** | The **TraceHarness** companion mod runs scripted scenarios on a headless dedicated server (`-tmlsavedirectory` isolated) and writes traces | Local, on demand | ~15–45 s warm / ~45–120 s cold worldgen (measured in [#2](https://github.com/NComer98/moon-lord-may-cry/issues/2)) | Real engine behavior; adapter wiring | Rendering, feel, client-only code |
+| **L3 In-game automated** | The **TraceHarness** companion mod runs scripted scenarios on a headless dedicated server (`-tmlsavedirectory` isolated) and writes traces | Local, on demand | **~5.6 s warm** / **~23.2 s cold** worldgen (measured in [#2](https://github.com/NComer98/moon-lord-may-cry/issues/2)) | Real engine behavior; adapter wiring | Rendering, feel, client-only code |
 | **L4 Human playtest** | You play it | Milestones only | Slow | Game feel, fun, visuals, audio | — |
 
 **Every feature spec must say which layers are required.** The default for gameplay features is **L0 + L1**. Add **L2/L3** when the feature depends on vanilla physics we haven't calibrated yet.
@@ -70,7 +70,7 @@ Player-side traces (player physics, swings) without a real client remain out of 
 - **No sleeps, no wall-clock time, no randomness without a seed, no file-system state between tests.**
 - **Tuning constants** come from the same records the game uses. Tests assert on *behavior* ("airborne ≥ 40 ticks"), not on echoing constants back.
 - **Never weaken, skip, or delete a failing test to get green.** If a test is wrong, say why in the PR and get QA sign-off.
-- **Commands:** `dotnet test tests/MoonLordMayCry.Core.Tests` (L0), `dotnet test tests/MoonLordMayCry.Scenario.Tests` (L1/L2), `dotnet test MoonLordMayCry.CI.slnf` (all CI layers without tModLoader). L3 runner command is documented by `tools/run-trace-harness.ps1` once SPIKE-2 lands.
+- **Commands:** `dotnet test tests/MoonLordMayCry.Core.Tests` (L0), `dotnet test tests/MoonLordMayCry.Scenario.Tests` (L1/L2), `dotnet test MoonLordMayCry.CI.slnf` (all CI layers without tModLoader). L3 golden-trace capture: `powershell -ExecutionPolicy Bypass -File tools/run-trace-harness.ps1 -Scenario tests/fixtures/scenarios/<name>.json` (optional `-Mode vanilla|modded`, `-ColdWorld`).
 
 ## 6. CI
 GitHub Actions (`.github/workflows/ci.yml`) runs `dotnet build` + `dotnet test` for `tests/**` (`MoonLordMayCry.CI.slnf`) on `ubuntu-latest` with `.NET 8.0.x` on every push and PR. **No tModLoader install is needed**, because `Core.Build`, `Sim`, and the test projects never reference it. Building the `.tmod` in CI is deferred.

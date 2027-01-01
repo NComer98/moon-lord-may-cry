@@ -1,0 +1,32 @@
+{
+  "name": "zombie_knockback_right",
+  "seed": 12345,
+  "ticks": 120,
+  "captureMode": "vanilla",
+  "scenarioFileRelative": "tests/fixtures/scenarios/zombie_knockback_right.json",
+  "arena": {
+    "originTileX": 0,
+    "originTileY": 0,
+    "widthTiles": 60,
+    "heightTiles": 30,
+    "wallThicknessTiles": 3
+  },
+  "npc": {
+    "npcId": 3,
+    "entityLabel": "zombie",
+    "spawnTileX": 14,
+    "spawnOffsetYPx": 0,
+    "suppressVanillaAi": false,
+    "zeroGravityMultiplier": false
+  },
+  "strikes": [
+    {
+      "tick": 10,
+      "damage": 15,
+      "knockback": 6.0,
+      "hitDirection": 1,
+      "crit": false
+    }
+  ],
+  "outputCsvPath": "tests/fixtures/traces/zombie_knockback_right.csv"
+}
